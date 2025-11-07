@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Hub - Learn & Grow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="new-styles.css">
+    <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>📚 Knowledge Hub</h1>
+                <p>Welcome! Please sign in to continue</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>Sign In</h2>
+                
+                <!-- Google Sign-In Button -->
+                <button class="google-signin-btn" onclick="signInWithGoogle()">
+                    <svg class="google-icon" viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Sign in with Google
+                </button>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Email/Password Login -->
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+
+                <div class="demo-login">
+                    <p>For demo: Use any email/password or click Google Sign-In</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden until logged in) -->
+    <div id="main-content" class="main-content hidden">
+        <!-- Navigation Menu -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>📚 Knowledge Hub</h2>
+                </div>
+                <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                    🌙
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showHome()">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Categories ▼</a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="filterByCategory('education')">Education</a>
+                            <a href="#" onclick="filterByCategory('health')">Health & Fitness</a>
+                            <a href="#" onclick="filterByCategory('technology')">Technology</a>
+                            <a href="#" onclick="filterByCategory('lifestyle')">Lifestyle</a>
+                            <a href="#" onclick="filterByCategory('environment')">Environment</a>
+                            <a href="#" onclick="filterByCategory('all')">All Articles</a>
+                        </div>
+                    </li>
+                    <li><a href="#" onclick="showAboutPage()">About Us</a></li>
+                    <li><a href="#" onclick="showContactPage()">Contact Us</a></li>
+                    <li><a href="#" onclick="showPrivacyPage()">Privacy Policy</a></li>
+                    <li><a href="#" onclick="showTermsPage()">Terms & Conditions</a></li>
+                    <li id="auth-menu-item">
+                        <a href="#" onclick="handleLogout()" class="logout-btn" id="logout-link">Logout</a>
+                        <a href="#" onclick="showLoginFromNav()" class="signin-btn hidden" id="signin-link">Sign In</a>
+                    </li>
+                </ul>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-bar" placeholder="🔍 Search articles..." onkeyup="searchArticles()">
+            </div>
+
+        <!-- Article List View -->
+        <div id="article-list" class="article-list">
+            <!-- Education / How-to Guides -->
+            <div class="article-card" data-article-id="1" data-category="education">
+                <h2>🐍 Easy Ways to Learn Python</h2>
+                <p class="summary">Learn Python programming the easy way. Step-by-step guide for beginners with basic concepts and practical examples.</p>
+                <button class="read-more-btn" onclick="showArticle(1)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="2" data-category="education">
+                <h2>🌐 How to Build a Website</h2>
+                <p class="summary">Learn to build your own website. Complete guide to HTML, CSS, and basic web development with step-by-step instructions.</p>
+                <button class="read-more-btn" onclick="showArticle(2)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="3" data-category="education">
+                <h2>📝 Understanding HTML Tags</h2>
+                <p class="summary">Complete guide to HTML tags. Learn common tags, their usage, and basic web development concepts with examples.</p>
+                <button class="read-more-btn" onclick="showArticle(3)">Read More</button>
+            </div>
+
+            <!-- Health & Fitness -->
+            <div class="article-card" data-article-id="4" data-category="health">
+                <h2>🌅 Benefits of Waking Up Early</h2>
+                <p class="summary">Amazing benefits of an early morning routine. Proven tips to improve health, productivity, and mental wellness.</p>
+                <button class="read-more-btn" onclick="showArticle(4)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="5" data-category="health">
+                <h2>🥗 What to Include in Your Diet</h2>
+                <p class="summary">Essential foods for a healthy diet. Information about balanced nutrition, vitamins, and minerals with simple practical tips.</p>
+                <button class="read-more-btn" onclick="showArticle(5)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="6" data-category="health">
+                <h2>🧘 Easy Yoga Poses for Beginners</h2>
+                <p class="summary">Simple yoga poses for beginners. Easy asanas for daily practice with their benefits and proper techniques.</p>
+                <button class="read-more-btn" onclick="showArticle(6)">Read More</button>
+            </div>
+
+            <!-- Technology / Gadgets -->
+            <div class="article-card" data-article-id="7" data-category="technology">
+                <h2>🎬 Best Free Video Editing Apps</h2>
+                <p class="summary">Top free video editing applications. Features, pros & cons, and best options for beginners on both mobile and desktop.</p>
+                <button class="read-more-btn" onclick="showArticle(7)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="8" data-category="technology">
+                <h2>💻 Laptop Buying Guide</h2>
+                <p class="summary">Complete laptop buying guide. Learn about processor, RAM, storage, and other important factors. Best value for money tips.</p>
+                <button class="read-more-btn" onclick="showArticle(8)">Read More</button>
+            </div>
+
+            <!-- Lifestyle / Motivation -->
+            <div class="article-card" data-article-id="9" data-category="lifestyle">
+                <h2>🎯 5 Golden Rules of Success</h2>
+                <p class="summary">Proven principles for success. Golden rules of goal setting, discipline, and consistent effort to achieve your dreams.</p>
+                <button class="read-more-btn" onclick="showArticle(9)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="10" data-category="lifestyle">
+                <h2>⏰ 7 Time Management Tricks</h2>
+                <p class="summary">Effective time management techniques. Practical tips to boost productivity and balance work and life successfully.</p>
+                <button class="read-more-btn" onclick="showArticle(10)">Read More</button>
+            </div>
+
+            <!-- Environment / Awareness -->
+            <div class="article-card" data-article-id="11" data-category="environment">
+                <h2>💧 10 Easy Ways to Save Water</h2>
+                <p class="summary">Simple water conservation methods. Learn how to save water in daily life with environment-friendly tips.</p>
+                <button class="read-more-btn" onclick="showArticle(11)">Read More</button>
+            </div>
+
+            <div class="article-card" data-article-id="12" data-category="environment">
+                <h2>🌳 Why Tree Plantation is Important</h2>
+                <p class="summary">Importance of tree plantation. Understand the significance of trees for environment, health, and future generations.</p>
+                <button class="read-more-btn" onclick="showArticle(12)">Read More</button>
+            </div>
+        </div>
+
+        <!-- Article Detail View -->
+        <div id="article-detail" class="article-detail hidden">
+            <div class="article-controls">
+                <button class="back-btn" onclick="showArticleList()">← Back to Articles</button>
+                <button class="translate-btn" id="translate-btn" onclick="toggleTranslation()">
+                    🌐 Translate to Hindi
+                </button>
+            </div>
+            
+            <article id="article-content">
+                <!-- Article content will be dynamically loaded here -->
+            </article>
+
+            <!-- Social Media Share Buttons -->
+            <div class="share-buttons">
+                <h3>📢 Share This Article</h3>
+                <div class="share-icons">
+                    <button class="share-btn facebook" onclick="shareOnFacebook()" title="Share on Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Facebook
+                    </button>
+                    <button class="share-btn twitter" onclick="shareOnTwitter()" title="Share on X (Twitter)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        Twitter
+                    </button>
+                    <button class="share-btn whatsapp" onclick="shareOnWhatsApp()" title="Share on WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                        </svg>
+                        WhatsApp
+                    </button>
+                    <button class="share-btn linkedin" onclick="shareOnLinkedIn()" title="Share on LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                        LinkedIn
+                    </button>
+                    <button class="share-btn telegram" onclick="shareOnTelegram()" title="Share on Telegram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        Telegram
+                    </button>
+                    <button class="share-btn copy" onclick="copyArticleLink()" title="Copy Link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Related Articles Section -->
+            <div class="related-articles">
+                <h3>📚 You May Also Like</h3>
+                <div id="related-articles-container" class="related-grid">
+                    <!-- Related articles will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- AdSense Ad Container (loaded dynamically) -->
+            <div id="ad-container" class="ad-container">
+                <!-- Ad will be inserted here via JavaScript -->
+            </div>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="about-page" class="static-page hidden">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h1>📚 About Knowledge Hub</h1>
+            <div class="page-content">
+                <p>Welcome to <strong>Knowledge Hub</strong> – your trusted source for educational content, practical tips, and valuable insights!</p>
+                
+                <h2>Our Mission</h2>
+                <p>We believe that knowledge should be accessible to everyone. Our mission is to provide high-quality, easy-to-understand articles on various topics including education, health, technology, lifestyle, and environmental awareness.</p>
+                
+                <h2>What We Offer</h2>
+                <ul>
+                    <li><strong>Educational Guides:</strong> Learn programming, web development, and technical skills</li>
+                    <li><strong>Health & Fitness:</strong> Tips for healthy living, yoga, diet, and wellness</li>
+                    <li><strong>Technology:</strong> Latest gadget reviews, app recommendations, and tech guides</li>
+                    <li><strong>Lifestyle:</strong> Motivation, time management, and personal development</li>
+                    <li><strong>Environment:</strong> Eco-friendly tips and environmental awareness</li>
+                </ul>
+                
+                <h2>Why Choose Us?</h2>
+                <p>✅ Content in Hindi & English for better understanding<br>
+                ✅ Practical, actionable advice<br>
+                ✅ Regularly updated articles<br>
+                ✅ User-friendly interface<br>
+                ✅ Free access to all content</p>
+                
+                <h2>Our Team</h2>
+                <p>We are a team of passionate writers, educators, and tech enthusiasts dedicated to sharing knowledge and helping people learn and grow.</p>
+                
+                <h2>Contact Us</h2>
+                <p>Have questions or suggestions? Feel free to <a href="#" onclick="showContactPage()">contact us</a>. We'd love to hear from you!</p>
+            </div>
+        </div>
+
+        <!-- Contact Us Page -->
+        <div id="contact-page" class="static-page hidden">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h1>📧 Contact Us</h1>
+            <div class="page-content">
+                <p>We'd love to hear from you! Whether you have questions, feedback, or suggestions, feel free to reach out.</p>
+                
+                <div class="contact-form-container">
+                    <form id="contact-form" onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <label for="contact-name">Name *</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Email *</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-subject">Subject *</label>
+                            <input type="text" id="contact-subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Message *</label>
+                            <textarea id="contact-message" rows="6" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <h2>Other Ways to Reach Us</h2>
+                    <p>📧 Email: <a href="mailto:contact@knowledgehub.com">contact@knowledgehub.com</a></p>
+                    <p>🌐 Follow us on social media:</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank">Facebook</a>
+                        <a href="#" target="_blank">Twitter</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+                
+                <!-- Newsletter Subscription -->
+                <div class="newsletter-section">
+                    <h2>📬 Subscribe to Our Newsletter</h2>
+                    <p>Get the latest articles and updates delivered to your inbox!</p>
+                    <form id="newsletter-form" onsubmit="handleNewsletter(event)">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Page -->
+        <div id="privacy-page" class="static-page hidden">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h1>🔒 Privacy Policy</h1>
+            <div class="page-content">
+                <p><em>Last updated: October 25, 2025</em></p>
+                
+                <h2>1. Information We Collect</h2>
+                <p>We collect information that you provide directly to us, including:</p>
+                <ul>
+                    <li>Name and email address (when you sign up or contact us)</li>
+                    <li>Usage data and analytics</li>
+                    <li>Cookies and similar tracking technologies</li>
+                </ul>
+                
+                <h2>2. How We Use Your Information</h2>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Provide, maintain, and improve our services</li>
+                    <li>Send you updates and newsletters (if subscribed)</li>
+                    <li>Respond to your comments and questions</li>
+                    <li>Analyze usage patterns to improve user experience</li>
+                </ul>
+                
+                <h2>3. Information Sharing</h2>
+                <p>We do not sell, trade, or rent your personal information to third parties. We may share information with:</p>
+                <ul>
+                    <li>Service providers who assist in operating our website</li>
+                    <li>Analytics providers (like Google Analytics)</li>
+                    <li>Advertising partners (like Google AdSense)</li>
+                </ul>
+                
+                <h2>4. Cookies</h2>
+                <p>We use cookies to enhance your experience. You can control cookies through your browser settings.</p>
+                
+                <h2>5. Third-Party Links</h2>
+                <p>Our website may contain links to third-party websites. We are not responsible for their privacy practices.</p>
+                
+                <h2>6. Google AdSense</h2>
+                <p>We use Google AdSense to display advertisements. Google may use cookies to serve ads based on your visits to this site and other sites on the Internet.</p>
+                
+                <h2>7. Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal data</li>
+                    <li>Request correction or deletion of your data</li>
+                    <li>Opt-out of marketing communications</li>
+                </ul>
+                
+                <h2>8. Children's Privacy</h2>
+                <p>Our service is not directed to children under 13. We do not knowingly collect information from children.</p>
+                
+                <h2>9. Changes to Privacy Policy</h2>
+                <p>We may update this policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+                
+                <h2>10. Contact Us</h2>
+                <p>If you have questions about this Privacy Policy, please <a href="#" onclick="showContactPage()">contact us</a>.</p>
+            </div>
+        </div>
+
+        <!-- Terms & Conditions Page -->
+        <div id="terms-page" class="static-page hidden">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h1>📜 Terms & Conditions</h1>
+            <div class="page-content">
+                <p><em>Last updated: October 25, 2025</em></p>
+                
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing and using Knowledge Hub, you accept and agree to be bound by these Terms and Conditions.</p>
+                
+                <h2>2. Use of Service</h2>
+                <p>You agree to use our service only for lawful purposes and in accordance with these Terms.</p>
+                <ul>
+                    <li>You must not use our service in any way that violates any applicable laws</li>
+                    <li>You must not attempt to gain unauthorized access to our systems</li>
+                    <li>You must not transmit any harmful code or viruses</li>
+                </ul>
+                
+                <h2>3. Intellectual Property</h2>
+                <p>All content on this website, including text, graphics, logos, and images, is the property of Knowledge Hub and is protected by copyright laws.</p>
+                
+                <h2>4. User Content</h2>
+                <p>If you submit comments or other content, you grant us a non-exclusive, royalty-free license to use, reproduce, and display such content.</p>
+                
+                <h2>5. Disclaimer of Warranties</h2>
+                <p>Our service is provided "as is" without warranties of any kind. We do not guarantee that:</p>
+                <ul>
+                    <li>The service will be uninterrupted or error-free</li>
+                    <li>The information provided is accurate or complete</li>
+                    <li>Any errors will be corrected</li>
+                </ul>
+                
+                <h2>6. Limitation of Liability</h2>
+                <p>Knowledge Hub shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the service.</p>
+                
+                <h2>7. External Links</h2>
+                <p>Our website may contain links to third-party websites. We are not responsible for the content or practices of these external sites.</p>
+                
+                <h2>8. Advertising</h2>
+                <p>We use third-party advertising companies (like Google AdSense) to serve ads. These companies may use information about your visits to provide relevant advertisements.</p>
+                
+                <h2>9. Modifications to Service</h2>
+                <p>We reserve the right to modify or discontinue the service at any time without notice.</p>
+                
+                <h2>10. Changes to Terms</h2>
+                <p>We may revise these Terms at any time. Continued use of the service after changes constitutes acceptance of the new Terms.</p>
+                
+                <h2>11. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with applicable laws.</p>
+                
+                <h2>12. Contact Information</h2>
+                <p>For questions about these Terms, please <a href="#" onclick="showContactPage()">contact us</a>.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Knowledge Hub. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="#" onclick="showPrivacyPage()">Privacy Policy</a> | 
+                <a href="#" onclick="showTermsPage()">Terms & Conditions</a> | 
+                <a href="#" onclick="showContactPage()">Contact</a>
+            </p>
+        </footer>
+        </div>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js"></script>
+</body>
+</html>
